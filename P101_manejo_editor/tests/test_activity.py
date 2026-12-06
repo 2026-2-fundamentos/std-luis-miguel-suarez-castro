@@ -1,5 +1,8 @@
 import runpy
+import shutil
 from pathlib import Path
+
+from pytest import MonkeyPatch
 
 ACTIVITY_DIR = Path(__file__).resolve().parents[1]
 IS_PROFESSOR = any((path / ".PROFESSOR").exists() for path in ACTIVITY_DIR.parents)
@@ -7,8 +10,9 @@ CODE_DIR = ACTIVITY_DIR / ("professor" if IS_PROFESSOR else "src")
 SUBMISSION_FOLDER = "submission"
 
 
-def test_01(monkeypatch):
+def test_01(monkeypatch: MonkeyPatch):
     monkeypatch.chdir(ACTIVITY_DIR)
+    shutil.rmtree(ACTIVITY_DIR / SUBMISSION_FOLDER, ignore_errors=True)
     runpy.run_path(str(CODE_DIR / "main.py"), run_name="__main__")
 
     assert (ACTIVITY_DIR / SUBMISSION_FOLDER / "part-00000").is_file()

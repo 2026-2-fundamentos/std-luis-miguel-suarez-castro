@@ -104,9 +104,12 @@ def hadoop(
         with open(f"{output_folder}/_SUCCESS", "w", encoding="utf-8") as f:
             f.write("")
 
+    def fail_if_output_exist(output_folder):
+        if os.path.exists(output_folder):
+            raise Exception(f"Output folder '{output_folder}' already exists. Please delete it before running the job.")
 
 
-
+    fail_if_output_exist(output_folder)
     sequence = read_records_from_input()
     pairs_sequence = mapper(sequence)
     pairs_sequence = shuffle_and_sort(pairs_sequence)
@@ -114,6 +117,7 @@ def hadoop(
     initialize_folder(OUTPUT_FOLDER)
     save_results_to_output(OUTPUT_FOLDER, result)
     create_success_file(OUTPUT_FOLDER)
+
 
 
 n = 1000
